@@ -13,9 +13,17 @@ Build from source using the instructions below. The Windows installer is written
 - **This PC:** choose any readable local folder or drive. Recursive scanning stays inside ordinary directories and does not follow symbolic links or junctions.
 - **Network share:** enter a UNC path such as `\\server\share` or choose an accessible mapped drive. Your existing Windows permissions apply.
 - **SSH device:** enter host, port, username, operating system, and starting folder. Use your SSH agent or select a private-key file. Verify the presented SHA-256 host fingerprint before trusting a new host. Changed keys are refused.
-- Explore storage through the interactive treemap, flat folder table, or expandable folder tree view. Switch between logical and allocated size, inspect scan issues, and export a report as JSON or as streamable NDJSON, optionally gzip-compressed. Cancel preserves the results already discovered.
+- Explore storage through the interactive 3D storage map (or the flat 2D treemap), flat folder table, or expandable folder tree view. Switch between logical and allocated size, inspect scan issues, and export a report as JSON or as streamable NDJSON, optionally gzip-compressed. Cancel preserves the results already discovered.
 - **Last change** shows when anything inside a folder was last modified, so folders nobody has touched in months stand out. A folder's own timestamp only changes when entries are added or removed, so it is not used for this.
 - Delete a saved scan from its page to free the space its results take in SpaceTrace's database. This removes only SpaceTrace's records; nothing on the scanned location is touched.
+
+### 3D storage map
+
+The map view shows the open folder as a small city. A block's footprint and height grow with its size, and folders carry their largest contents on their roof, up to two levels deep, so you can see inside a folder before opening it. Select **2D** in the map heading for the flat treemap; SpaceTrace remembers the choice. If WebGL is unavailable, the flat map is shown instead.
+
+- **Mouse:** drag to orbit, right-drag or Shift-drag to pan, and click a block to open its folder or select its file. Hover a block for its size, share of the folder, file count, and last change.
+- **Zoom:** click the map once, then use the scroll wheel. Until then the wheel scrolls the page. The **+**, **−**, and reset buttons work at any time.
+- **Keyboard:** with the map focused, arrow keys orbit, **+** and **−** zoom, and **0** or **Home** resets the view.
 
 ### Folder tree navigation
 
@@ -84,7 +92,7 @@ Set `SPACETRACE_DATA_DIR` only when using an isolated test database. The normal 
 
 ## Code map
 
-- `src/`: React interface, source wizard, folder tree, report navigation, and treemap layout.
+- `src/`: React interface, source wizard, folder tree, report navigation, treemap layout, and the three.js 3D storage map (`src/lib/city.ts` lays it out, `src/lib/storageScene.ts` renders it).
 - `crates/spacetrace-scanner/`: streaming metadata scanner and fixture tests.
 - `src-tauri/src/`: native commands, SQLite persistence, export, and SSH transport.
 - `src-tauri/helpers/`: inline Linux/Python and Windows/PowerShell SSH scanners.
